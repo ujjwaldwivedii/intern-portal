@@ -3,6 +3,7 @@ import Login from "./Login";
 import Attendance from "./Attendance";
 import Leave from "./Leave";
 import Admin from "./Admin";
+import Profile from "./Profile";
 export default function App() {
   const [loggedIn, setLoggedIn] = useState(Boolean(sessionStorage.getItem("token")));
 
@@ -11,7 +12,7 @@ export default function App() {
     setLoggedIn(false);
   }
 
-    const isAdmin = sessionStorage.getItem("role") === "admin";
+  const isAdmin = sessionStorage.getItem("role") === "admin";
 
   return (
     <main>
@@ -23,6 +24,7 @@ export default function App() {
         <>
           <Attendance onLogout={logout} />
           <Leave />
+          <Profile />
         </>
       )}
     </main>
