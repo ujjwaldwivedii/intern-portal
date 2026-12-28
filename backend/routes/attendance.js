@@ -55,5 +55,12 @@ router.post("/attendance", requireLogin, (req, res) => {
 
   res.status(201).json({ date, hours, late });
 });
-
+router.get("/attendance", requireLogin, (req, res) => {
+  const records = db.prepare(
+    `SELECT a.work_date, a.check_in, a.check_out, a.status, a.marked_by
+     FROM attendance a INNER JOIN interns i ON i.intern_id = a.intern_id
+     WHERE i.user_id = ? ORDER BY a.work_date DESC LIMIT 10`
+  ).all(req.user.userId);
+  res.json({ today: today(), previous: previousWorkingDay(today()), records });
+});
 module.exports = router;
