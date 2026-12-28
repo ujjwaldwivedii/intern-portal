@@ -64,7 +64,7 @@ const seedAll = db.transaction(() => {
     const start = addDays(today, p.startOffset);
     const end = addDays(start, p.length);
     const internId = Number(
-      insIntern.run(userId, `String(1750 + i)`, p.name, p.phone, p.college, p.degree, p.dept, p.mentor, fmt(start), fmt(end)).lastInsertRowid
+            insIntern.run(userId, String(1750 + i), p.name, p.phone, p.college, p.degree, p.dept, p.mentor, fmt(start), fmt(end)).lastInsertRowid
     );
 
     let lateMarked = 0;
