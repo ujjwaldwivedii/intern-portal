@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Login from "./Login";
 import Attendance from "./Attendance";
+import Leave from "./Leave";
 
 export default function App() {
   const [loggedIn, setLoggedIn] = useState(Boolean(sessionStorage.getItem("token")));
@@ -12,7 +13,14 @@ export default function App() {
 
   return (
     <main>
-      {loggedIn ? <Attendance onLogout={logout} /> : <Login onLogin={() => setLoggedIn(true)} />}
+      {loggedIn ? (
+        <>
+          <Attendance onLogout={logout} />
+          <Leave />
+        </>
+      ) : (
+        <Login onLogin={() => setLoggedIn(true)} />
+      )}
     </main>
   );
 }
