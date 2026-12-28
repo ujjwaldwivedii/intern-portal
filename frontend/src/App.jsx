@@ -2,7 +2,7 @@ import { useState } from "react";
 import Login from "./Login";
 import Attendance from "./Attendance";
 import Leave from "./Leave";
-
+import Admin from "./Admin";
 export default function App() {
   const [loggedIn, setLoggedIn] = useState(Boolean(sessionStorage.getItem("token")));
 
@@ -11,15 +11,19 @@ export default function App() {
     setLoggedIn(false);
   }
 
+    const isAdmin = sessionStorage.getItem("role") === "admin";
+
   return (
     <main>
-      {loggedIn ? (
+      {!loggedIn ? (
+        <Login onLogin={() => setLoggedIn(true)} />
+      ) : isAdmin ? (
+        <Admin onLogout={logout} />
+      ) : (
         <>
           <Attendance onLogout={logout} />
           <Leave />
         </>
-      ) : (
-        <Login onLogin={() => setLoggedIn(true)} />
       )}
     </main>
   );
