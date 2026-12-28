@@ -1,5 +1,6 @@
 const express = require("express");
 const authRoutes = require("./routes/auth");
+const attendanceRoutes = require("./routes/attendance");
 
 if (!process.env.JWT_SECRET) {
   console.log("JWT_SECRET is missing. Check your .env file.");
@@ -9,5 +10,6 @@ if (!process.env.JWT_SECRET) {
 const app = express();
 app.use(express.json());
 app.use("/api", authRoutes);
+app.use("/api", attendanceRoutes);
 
 app.listen(4000, () => console.log("Server running on http://localhost:4000"));
