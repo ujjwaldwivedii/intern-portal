@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
-
+import Graphs from "./Graphs";
 const EMPTY = { start: "14:00", end: "19:00", summary: "", reason: "" };
 
 export default function Attendance({ onLogout }) {
@@ -46,7 +46,9 @@ export default function Attendance({ onLogout }) {
         <button>Mark attendance</button>
         <p>{message}</p>
       </form>
+      <Graphs refresh={info} />
 
+      <h2>Recent days</h2>
       <table>
         <thead>
           <tr><th>Date</th><th>Start</th><th>End</th><th>Status</th></tr>
