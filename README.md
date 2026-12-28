@@ -12,6 +12,7 @@ A web app for tracking intern attendance, work updates and leave.
 - View personal details and change password
 
 **Admin**
+- Add new interns
 - View all interns, their attendance and work updates
 - Approve or reject leave
 
@@ -47,11 +48,10 @@ Open http://localhost:5173
 
 ## Demo logins
 
-| Role   | Email                | Password   |
-|--------|----------------------|------------|
-| Admin  | admin@noqs.test      | Admin@123  |
+| Role   | Email                 | Password   |
+|--------|-----------------------|------------|
+| Admin  | admin@noqs.test       | Admin@123  |
 | Intern | asha.rao@interns.test | Intern@123 |
 
 ## Not included yet
 - Public holidays
-- Adding new interns from the admin page

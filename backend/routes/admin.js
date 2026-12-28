@@ -2,7 +2,7 @@ const express = require("express");
 const db = require("../db/connection");
 const requireLogin = require("../middleware/auth");
 const { isWeekend } = require("../utils/dates");
-
+const bcrypt = require("bcryptjs");
 const router = express.Router();
 
 function requireAdmin(req, res, next) {
@@ -59,5 +59,29 @@ router.post("/admin/leave/:id", adminOnly, (req, res) => {
 
   res.json({ message: `Leave ${decision}` });
 });
+router.post("/admin/interns", adminOnly, (req, res) => {
+  const fail = (message) => res.status(400).json({ error: message });
+  const data = {};
+  for (const [key, value] of Object.entries(req.body || {})) data[key] = String(value).trim();
+  const { full_name, email, password, employee_code, department, start_date, end_date } = data;
 
+  if (!full_name || !email || !employee_code || !department) return fail("Fill in all required fields");
+  if (!password || password.length < 8) return fail("Password needs at least 8 characters");
+  if (!start_date || !end_date || end_date < start_date) return fail("Choose valid dates");
+  if (db.prepare("SELECT 1 FROM users WHERE email = ?").get(email)) return fail("This token number is already used");
+  if (db.prepare("SELECT 1 FROM interns WHERE employee_code = ?").get(employee_code)) return fail("This code is already used");
+
+  const save = db.transaction(() => {
+    const user = db.prepare("INSERT INTO users (email, password_hash, role) VALUES (?, ?, 'intern')")
+      .run(email, bcrypt.hashSync(password, 10));
+    db.prepare(
+      `INSERT INTO interns (user_id, employee_code, full_name, phone, college, degree, department, mentor_name, start_date, end_date)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(user.lastInsertRowid, employee_code, full_name, data.phone || null, data.college || null,
+      data.degree || null, department, data.mentor_name || null, start_date, end_date);
+  });
+  save();
+
+  res.status(201).json({ message: "Intern added" });
+});
 module.exports = router;

@@ -16,6 +16,7 @@ export default function App() {
 
   return (
     <main>
+            <img src="/noqs-logo.jpeg" alt="NoQs logo" className="logo" />
       {!loggedIn ? (
         <Login onLogin={() => setLoggedIn(true)} />
       ) : isAdmin ? (

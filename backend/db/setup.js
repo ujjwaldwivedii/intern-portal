@@ -64,11 +64,11 @@ const seedAll = db.transaction(() => {
     const start = addDays(today, p.startOffset);
     const end = addDays(start, p.length);
     const internId = Number(
-      insIntern.run(userId, `INT-${pad(i + 1)}`, p.name, p.phone, p.college, p.degree, p.dept, p.mentor, fmt(start), fmt(end)).lastInsertRowid
+      insIntern.run(userId, `String(1750 + i)`, p.name, p.phone, p.college, p.degree, p.dept, p.mentor, fmt(start), fmt(end)).lastInsertRowid
     );
 
     let lateMarked = 0;
-    // Past working days only (Mon-Fri). Today stays empty so it can be marked live.
+  
     for (let d = new Date(start); d < today && d <= end; d = addDays(d, 1)) {
       if (d.getDay() === 0 || d.getDay() === 6) continue;
       const r = rand();
